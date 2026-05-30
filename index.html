@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variables, SMART & Research Mapping</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+  --ink:#1c1917;
+  --ink2:#44403c;
+  --ink3:#78716c;
+  --paper:#faf9f7;
+  --surface:#fff;
+  --border:#e7e5e0;
+  --border2:#d6d3cd;
+  --iv:#1d4ed8;--iv-bg:#eff6ff;--iv-light:#dbeafe;
+  --dv:#15803d;--dv-bg:#f0fdf4;--dv-light:#bbf7d0;
+  --med:#9333ea;--med-bg:#faf5ff;--med-light:#e9d5ff;
+  --mod:#c2410c;--mod-bg:#fff7ed;--mod-light:#fed7aa;
+  --ctrl:#0369a1;--ctrl-bg:#f0f9ff;--ctrl-light:#bae6fd;
+  --lat:#be185d;--lat-bg:#fdf2f8;--lat-light:#fbcfe8;
+  --conf:#d97706;--conf-bg:#fffbeb;--conf-light:#fde68a;
+  --exo:#065f46;--exo-bg:#ecfdf5;--exo-light:#a7f3d0;
+  --cov:#6d28d9;--cov-bg:#f5f3ff;--cov-light:#ddd6fe;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+
+header{padding:2.5rem 0 2rem;border-bottom:2px solid var(--ink);margin-bottom:2rem}
+header h1{font-family:'DM Serif Display',serif;font-size:34px;letter-spacing:-0.5px;margin-bottom:0.4rem}
+header p{color:var(--ink3);font-size:15px;font-weight:300}
+
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+nav button{font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:7px 14px;border-radius:4px;border:1.5px solid var(--border2);background:transparent;color:var(--ink3);cursor:pointer;transition:all 0.15s}
+nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button:hover:not(.active){background:var(--border);color:var(--ink)}
+
+.section{display:none}
+.section.active{display:block;animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:0.5rem;letter-spacing:-0.3px}
+h3{font-size:15px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink3);margin:2rem 0 0.75rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border)}
+h4{font-size:15px;font-weight:600;margin:1rem 0 0.4rem;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2);margin-bottom:0.65rem;line-height:1.7}
+strong{color:var(--ink);font-weight:600}
+
+.lead{font-size:16px;color:var(--ink2);margin-bottom:1.5rem;line-height:1.75}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;margin-bottom:0.85rem}
+.card-bad{border-left:4px solid #ef4444;border-radius:0 8px 8px 0;background:#fff}
+.card-good{border-left:4px solid #22c55e;border-radius:0 8px 8px 0;background:#fff}
+.card-note{border-left:4px solid #8b5cf6;background:#faf8ff}
+.card-warn{border-left:4px solid #f59e0b;background:#fffdf5}
+
+.badge{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 9px;border-radius:3px;display:inline-block;margin-bottom:8px}
+.badge-bad{background:#fee2e2;color:#991b1b}
+.badge-good{background:#dcfce7;color:#166534}
+.badge-note{background:#ede9fe;color:#5b21b6}
+.badge-warn{background:#fef3c7;color:#92400e}
+.badge-info{background:#dbeafe;color:#1e40af}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+@media(max-width:620px){.row2{grid-template-columns:1fr}}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem}
+@media(max-width:700px){.row3{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.row3{grid-template-columns:1fr}}
+
+.ex-label{font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px}
+.ex-text{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.verdict{font-size:12.5px;color:var(--ink3);margin-top:6px;font-style:italic}
+
+.divider{height:1px;background:var(--border);margin:2rem 0}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 12px;background:var(--ink);color:#fff;font-weight:600;font-size:11px;letter-spacing:0.05em;text-transform:uppercase}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#faf9f7}
+
+/* Accordion */
+.acc-btn{width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;transition:background 0.15s}
+.acc-btn:hover{background:var(--paper)}
+.acc-btn .arr{font-size:18px;color:var(--ink3);transition:transform 0.2s}
+.acc-btn.open .arr{transform:rotate(45deg)}
+.acc-body{display:none;padding:14px 16px 16px;font-size:13.5px;line-height:1.75;color:var(--ink2);background:var(--paper);border-radius:0 0 6px 6px;margin-top:-6px;margin-bottom:8px;border:1px solid var(--border);border-top:none}
+.acc-body.open{display:block}
+
+/* Variable chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin:2px}
+
+/* SMART grid */
+.smart-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:1rem 0}
+@media(max-width:600px){.smart-row{grid-template-columns:repeat(3,1fr)}}
+.smart-cell{text-align:center;padding:1rem 0.5rem;border-radius:6px;border:1.5px solid}
+.smart-letter{font-family:'DM Serif Display',serif;font-size:30px;font-weight:400;display:block;margin-bottom:4px}
+.smart-word{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+.smart-desc{font-size:11px;margin-top:6px;line-height:1.4}
+
+/* Flow arrow */
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0.75rem 0}
+.fb{padding:7px 13px;border-radius:5px;font-size:12px;font-weight:600;border:1.5px solid}
+.fa{color:var(--ink3);font-size:16px;font-weight:300}
+
+/* Variable diagram SVG */
+.diagram-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin:1.5rem 0;overflow-x:auto}
+svg text{font-family:'DM Sans',system-ui,sans-serif}
+
+/* Mapping table highlight */
+.map-iv{background:var(--iv-bg) !important;color:var(--iv) !important;font-weight:600}
+.map-dv{background:var(--dv-bg) !important;color:var(--dv) !important;font-weight:600}
+.map-mod{background:var(--mod-bg) !important;color:var(--mod) !important;font-weight:600}
+.map-med{background:var(--med-bg) !important;color:var(--med) !important;font-weight:600}
+.map-ctrl{background:var(--ctrl-bg) !important;color:var(--ctrl) !important;font-weight:600}
+.map-lat{background:var(--lat-bg) !important;color:var(--lat) !important;font-weight:600}
+.map-conf{background:var(--conf-bg) !important;color:var(--conf) !important;font-weight:600}
+.map-cov{background:var(--cov-bg) !important;color:var(--cov) !important;font-weight:600}
+
+.cite{font-size:11.5px;color:var(--ink3);font-style:italic;margin-top:6px}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:0.5rem 0 0.75rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Variables, SMART &amp; Research Mapping</h1>
+  <p>Complete teaching material · SMART objectives · RQ–Hypothesis mapping · All variable types · Latent &amp; concept diagrams · 50+ examples</p>
+</header>
+
+<nav id="nav">
+  <button class="active" onclick="show('s1',this)">1. SMART Objectives</button>
+  <button onclick="show('s2',this)">2. RQ → Mapping</button>
+  <button onclick="show('s3',this)">3. Variable types</button>
+  <button onclick="show('s4',this)">4. Latent &amp; concept</button>
+  <button onclick="show('s5',this)">5. Full worked examples</button>
+  <button onclick="show('s6',this)">6. Common errors</button>
+</nav>
+
+<!-- ─── SECTION 1: SMART ─── -->
+<div id="s1" class="section active">
+<h2>SMART objectives &amp; research questions</h2>
+<p class="lead">SMART is not just a checklist — it is a quality filter. An objective that fails any SMART criterion cannot be studied, measured, or defended. Creswell (2014) argues that objectives must be "clear, specific, and actionable." Leedy &amp; Ormrod (2019) add that a researchable question must be "feasible" and "answerable with data."</p>
+
+<div class="smart-row">
+  <div class="smart-cell" style="background:#eff6ff;border-color:#93c5fd">
+    <span class="smart-letter" style="color:#1d4ed8">S</span>
+    <div class="smart-word" style="color:#1d4ed8">Specific</div>
+    <div class="smart-desc" style="color:#1e40af">Names the who, what, where. No vague terms.</div>
+  </div>
+  <div class="smart-cell" style="background:#f0fdf4;border-color:#86efac">
+    <span class="smart-letter" style="color:#15803d">M</span>
+    <div class="smart-word" style="color:#15803d">Measurable</div>
+    <div class="smart-desc" style="color:#166534">DV is operationalised. An instrument exists.</div>
+  </div>
+  <div class="smart-cell" style="background:#faf5ff;border-color:#d8b4fe">
+    <span class="smart-letter" style="color:#9333ea">A</span>
+    <div class="smart-word" style="color:#9333ea">Achievable</div>
+    <div class="smart-desc" style="color:#7e22ce">Feasible in your context, resources, timeline.</div>
+  </div>
+  <div class="smart-cell" style="background:#fff7ed;border-color:#fdba74">
+    <span class="smart-letter" style="color:#c2410c">R</span>
+    <div class="smart-word" style="color:#c2410c">Relevant</div>
+    <div class="smart-desc" style="color:#9a3412">Addresses the stated gap. Aligned to RQ.</div>
+  </div>
+  <div class="smart-cell" style="background:#fdf2f8;border-color:#f9a8d4">
+    <span class="smart-letter" style="color:#be185d">T</span>
+    <div class="smart-word" style="color:#be185d">Time-bound</div>
+    <div class="smart-desc" style="color:#9d174d">Specifies when outcomes will be measured.</div>
+  </div>
+</div>
+
+<h3>SMART applied — four research contexts</h3>
+
+<button class="acc-btn" onclick="acc(this)">EdTech product: AI adaptive quiz app <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">fails SMART</span>
+      <div class="ex-text">To understand how the AI quiz app helps students learn better.</div>
+      <div class="verdict">❌ S: "helps learn better" = vague. M: no instrument. T: no timeframe. R: gap unstated.</div>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">SMART</span>
+      <div class="ex-text">To measure the effect of a 12-week AI adaptive quiz intervention on Grade 9 mathematics post-test scores (CBSE board exam format) compared to a matched control group in three Mumbai schools (α = 0.05, Cohen's d ≥ 0.3).</div>
+      <div class="verdict">✅ S: Grade 9 maths, Mumbai. M: CBSE post-test, effect size stated. A: 12 weeks, 3 schools. R: gap = adaptive vs standard. T: 12 weeks.</div>
+    </div>
+  </div>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">Framework development: teacher trust in agentic AI <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">fails SMART</span>
+      <div class="ex-text">To explore how teachers think about AI.</div>
+      <div class="verdict">❌ S: "think about AI" undefined. M: nothing measurable stated. T: no timeframe. A: scope impossible to bound.</div>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">SMART</span>
+      <div class="ex-text">To develop a grounded theory framework of secondary school teacher trust formation in autonomous AI tutoring agents, based on 30 in-depth interviews conducted over Months 4–10 of the study, analysed using Strauss &amp; Corbin's constant comparative method.</div>
+      <div class="verdict">✅ S: secondary teachers, autonomous AI tutors. M: 30 interviews + named method. A: one grounded theory study. R: trust formation gap. T: Months 4–10.</div>
+    </div>
+  </div>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">GenAI problem: academic integrity <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">fails SMART</span>
+      <div class="ex-text">To study how ChatGPT affects academic integrity in universities over time.</div>
+      <div class="verdict">❌ S: "universities" = which? "over time" = how long? M: "academic integrity" undefined. A: scope far too large.</div>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">SMART</span>
+      <div class="ex-text">To describe the range and frequency of GenAI tool use in assessed written work among 400 undergraduate students at two Indian private universities, measured via a validated self-report survey (30 items) administered in Semester 2, 2025.</div>
+      <div class="verdict">✅ S: 400 undergrads, 2 universities. M: 30-item validated survey. A: one semester, one survey. R: maps to GenAI integrity gap. T: Semester 2, 2025.</div>
+    </div>
+  </div>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">Self-regulation: agentic AI interaction <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="row2">
+    <div class="card card-bad">
+      <span class="badge badge-bad">fails SMART</span>
+      <div class="ex-text">To see if students who use AI become more self-regulated over the long run.</div>
+      <div class="verdict">❌ M: "self-regulated" not operationalised. T: "long run" = no time boundary. S: which students, which AI?</div>
+    </div>
+    <div class="card card-good">
+      <span class="badge badge-good">SMART</span>
+      <div class="ex-text">To examine the relationship between weekly agentic AI tutoring session frequency and self-regulated learning scores (MSLQ, Pintrich 1991) among first-year engineering undergraduates at VIT Pune, measured at baseline (Week 0) and follow-up (Week 16).</div>
+      <div class="verdict">✅ S: first-year engineering, VIT Pune. M: MSLQ instrument named. A: one semester, correlational. R: SRL gap. T: Week 0 and 16.</div>
+    </div>
+  </div>
+</div>
+
+<h3>SMART checklist — use this before submitting any objective</h3>
+<div class="card">
+<div class="tbl-wrap">
+<table>
+<tr><th>Question</th><th>If NO — fix it by</th></tr>
+<tr><td>Have I named the specific population (who, where, grade/level)?</td><td>Add demographic details: "Grade 9 students in CBSE urban schools in Maharashtra"</td></tr>
+<tr><td>Is the DV operationalised with a named instrument or metric?</td><td>Choose a validated scale (MSLQ, TAM, IMI) or a specific test format</td></tr>
+<tr><td>Can I realistically collect this data in my context?</td><td>Reduce sample size, scope to one site, or change method</td></tr>
+<tr><td>Does this objective directly address the gap in my problem statement?</td><td>Reread your gap — if the objective doesn't answer it, rewrite one of them</td></tr>
+<tr><td>Have I stated when the outcome will be measured?</td><td>Add: "at 8-week follow-up" or "post-intervention (Month 6)"</td></tr>
+<tr><td>Is there a statistical threshold or quality criterion?</td><td>Add α level, effect size target (Cohen's d/r), or power requirement</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ─── SECTION 2: RQ MAPPING ─── -->
+<div id="s2" class="section">
+<h2>Mapping RQ → Objective → Hypothesis / Proposition</h2>
+<p class="lead">Every research question implies a study type. Every study type implies a claim structure (hypothesis, proposition, or neither). Every claim implies a variable structure. This chain is non-negotiable — break it anywhere and your study loses internal consistency.</p>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 780 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:500px;height:130px">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#78716c"/>
+    </marker>
+  </defs>
+  <!-- boxes -->
+  <rect x="4" y="30" width="120" height="44" rx="6" fill="#1c1917"/>
+  <text x="64" y="48" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Problem /</text>
+  <text x="64" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Gap</text>
+
+  <rect x="152" y="30" width="120" height="44" rx="6" fill="#1d4ed8"/>
+  <text x="212" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Research Question</text>
+
+  <rect x="300" y="30" width="120" height="44" rx="6" fill="#15803d"/>
+  <text x="360" y="55" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Objective</text>
+
+  <rect x="448" y="10" width="140" height="40" rx="6" fill="#9333ea"/>
+  <text x="518" y="25" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">H₀ / H₁</text>
+  <text x="518" y="40" text-anchor="middle" fill="#fff" font-size="10">Quantitative</text>
+
+  <rect x="448" y="62" width="140" height="40" rx="6" fill="#c2410c"/>
+  <text x="518" y="77" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">Proposition</text>
+  <text x="518" y="92" text-anchor="middle" fill="#fff" font-size="10">Qualitative / Mixed</text>
+
+  <rect x="620" y="30" width="120" height="44" rx="6" fill="#0369a1"/>
+  <text x="680" y="48" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Variables &amp;</text>
+  <text x="680" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Method</text>
+
+  <!-- arrows -->
+  <line x1="124" y1="52" x2="150" y2="52" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="272" y1="52" x2="298" y2="52" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="420" y1="45" x2="446" y2="35" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="420" y1="58" x2="446" y2="75" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="588" y1="40" x2="618" y2="45" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="588" y1="75" x2="618" y2="60" stroke="#78716c" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>
+</div>
+
+<h3>The decision table: RQ type → claim type → variable logic</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>RQ type</th><th>Opens with</th><th>Use</th><th>Variables involved</th><th>AI/EdTech example</th></tr>
+<tr><td><strong>Descriptive</strong></td><td>What, How many, To what extent</td><td>No hypothesis — just RQ + objective</td><td>One variable described</td><td>What AI tools do CBSE teachers use in Grade 10 science classes?</td></tr>
+<tr><td><strong>Exploratory</strong></td><td>How, What factors, What are</td><td>Propositions as lenses</td><td>Variables emerge from data</td><td>How do rural government school teachers make sense of AI tutoring mandates?</td></tr>
+<tr><td><strong>Correlational</strong></td><td>What is the relationship between</td><td>Directional or non-directional H</td><td>IV + DV; no manipulation</td><td>What is the relationship between prior tech experience and AI tutor engagement?</td></tr>
+<tr><td><strong>Comparative</strong></td><td>How do X and Y differ, Is there a difference</td><td>H₀ / H₁ pair</td><td>Group variable (nominal IV) + DV</td><td>Do AI-assisted students score higher on critical thinking than control group students?</td></tr>
+<tr><td><strong>Causal / Explanatory</strong></td><td>To what extent does X cause / predict</td><td>H₀/H₁ + if–then</td><td>IV (manipulated) + DV + controls</td><td>Does AI scaffolding autonomy level cause improvements in metacognitive self-monitoring?</td></tr>
+<tr><td><strong>Framework / Theory-building</strong></td><td>How, What constitutes, What is the process</td><td>Propositions or none</td><td>Latent constructs, emergent categories</td><td>What constitutes "productive struggle" for students interacting with agentic AI tutors?</td></tr>
+</table>
+</div>
+
+<h3>Three full mapping chains — read these with your students</h3>
+
+<div class="card">
+  <div class="pill-row">
+    <span class="chip" style="background:var(--iv-bg);color:var(--iv)">Correlational</span>
+    <span class="chip" style="background:var(--dv-bg);color:var(--dv)">Quantitative</span>
+  </div>
+  <div class="flow">
+    <div class="fb" style="background:#f1f5f9;border-color:#cbd5e1;color:#334155">Gap: no data on tech experience → AI engagement link</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--iv-bg);border-color:#93c5fd;color:var(--iv)">RQ: What is the relationship between prior technology experience and engagement with AI tutoring systems?</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--dv-bg);border-color:#86efac;color:var(--dv)">Objective: To examine the relationship between technology experience scores (TPACK-S) and AI tutor engagement (AES) among 350 undergraduates, Weeks 1–12</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--med-bg);border-color:#d8b4fe;color:var(--med)">H₁: There is a significant positive relationship between prior technology experience scores and AI tutoring engagement (r ≥ 0.25, α = 0.05)</div>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink3);margin:0">IV = Technology experience (continuous). DV = Engagement score (continuous). No manipulation. Correlational design → Pearson r or Spearman ρ.</p>
+</div>
+
+<div class="card">
+  <div class="pill-row">
+    <span class="chip" style="background:var(--mod-bg);color:var(--mod)">Causal + moderator</span>
+    <span class="chip" style="background:#fff8e6;color:#7a4e00">Mixed methods</span>
+  </div>
+  <div class="flow">
+    <div class="fb" style="background:#f1f5f9;border-color:#cbd5e1;color:#334155">Gap: AI autonomy level effects unstudied across learning styles</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--iv-bg);border-color:#93c5fd;color:var(--iv)">RQ: To what extent does AI scaffolding autonomy level affect self-regulation, and does learning style moderate this effect?</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--dv-bg);border-color:#86efac;color:var(--dv)">Objective: To test the main and interaction effects of AI autonomy level (3 levels) and learning style (VARK) on MSLQ self-regulation scores in a 16-week RCT</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--med-bg);border-color:#d8b4fe;color:var(--med)">H₁: AI autonomy level significantly predicts self-regulation scores. H₂: Learning style significantly moderates the relationship between AI autonomy level and self-regulation.</div>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink3);margin:0">IV = AI autonomy level (3 groups). DV = MSLQ score. Moderator = Learning style (VARK). Analysis: 2-way ANOVA with interaction term, or moderated regression.</p>
+</div>
+
+<div class="card">
+  <div class="pill-row">
+    <span class="chip" style="background:var(--lat-bg);color:var(--lat)">Qualitative</span>
+    <span class="chip" style="background:var(--exo-bg);color:var(--exo)">Framework building</span>
+  </div>
+  <div class="flow">
+    <div class="fb" style="background:#f1f5f9;border-color:#cbd5e1;color:#334155">Gap: no model of student GenAI identity in Indian HE context</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--lat-bg);border-color:#f9a8d4;color:var(--lat)">RQ: How do undergraduate students construct their academic identity in relation to GenAI tool use?</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--exo-bg);border-color:#6ee7b7;color:var(--exo)">Objective: To develop a grounded theory of GenAI academic identity construction through 40 semi-structured interviews with undergraduates across 4 disciplines, Months 3–9</div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:var(--mod-bg);border-color:#fdba74;color:var(--mod)">Proposition: Students' GenAI identity is a negotiated position between perceived academic authenticity and pragmatic efficiency, shaped by disciplinary norms and peer culture.</div>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink3);margin:0">No IV/DV — this is qualitative. Variables emerge as categories and dimensions. Proposition = theoretical lens, not a testable prediction.</p>
+</div>
+</div>
+
+<!-- ─── SECTION 3: VARIABLE TYPES ─── -->
+<div id="s3" class="section">
+<h2>Variable types — complete taxonomy</h2>
+<p class="lead">Leedy &amp; Ormrod (2019, p.62): "A variable is any characteristic that can take on different values." The type of variable determines the analysis. Getting it wrong means wrong statistics, wrong conclusions, wrong study.</p>
+
+<h3>The eight variable types you must know</h3>
+
+<!-- IV -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--iv)">■</span> &nbsp;Independent variable (IV) — the cause, input, or predictor <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> The variable the researcher manipulates (experiment) or uses to predict/explain (survey). It is presumed to influence the DV.</p>
+  <p><strong>In experiments:</strong> actively controlled by the researcher. <strong>In surveys:</strong> measured, not controlled.</p>
+  <div class="row3">
+    <div class="card" style="border-color:var(--iv-light);background:var(--iv-bg)">
+      <div class="ex-label" style="color:var(--iv)">AI product</div>
+      <div class="ex-text" style="color:#1e40af">AI scaffolding autonomy level (low / medium / high) — 3-group experimental IV</div>
+    </div>
+    <div class="card" style="border-color:var(--iv-light);background:var(--iv-bg)">
+      <div class="ex-label" style="color:var(--iv)">EdTech survey</div>
+      <div class="ex-text" style="color:#1e40af">Prior technology experience score (TPACK-S, continuous 1–100)</div>
+    </div>
+    <div class="card" style="border-color:var(--iv-light);background:var(--iv-bg)">
+      <div class="ex-label" style="color:var(--iv)">GenAI problem</div>
+      <div class="ex-text" style="color:#1e40af">GenAI tool use frequency (sessions/week, measured by log data)</div>
+    </div>
+  </div>
+</div>
+
+<!-- DV -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--dv)">■</span> &nbsp;Dependent variable (DV) — the outcome, output, or criterion <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> The variable you measure to see whether the IV had an effect. It "depends" on the IV. One DV per hypothesis (the one-DV rule from Section 4 of Lesson 1).</p>
+  <p><strong>Key question to identify DV:</strong> "What am I measuring to know if it worked?"</p>
+  <div class="row3">
+    <div class="card" style="border-color:var(--dv-light);background:var(--dv-bg)">
+      <div class="ex-label" style="color:var(--dv)">AI product</div>
+      <div class="ex-text" style="color:#166534">Post-test mathematics score (CBSE format, 0–100)</div>
+    </div>
+    <div class="card" style="border-color:var(--dv-light);background:var(--dv-bg)">
+      <div class="ex-label" style="color:var(--dv)">Self-regulation</div>
+      <div class="ex-text" style="color:#166534">MSLQ self-regulation subscale score (Pintrich 1991, 7-point Likert)</div>
+    </div>
+    <div class="card" style="border-color:var(--dv-light);background:var(--dv-bg)">
+      <div class="ex-label" style="color:var(--dv)">Trust study</div>
+      <div class="ex-text" style="color:#166534">TAM-based trust score (5-item scale, 1–7) toward AI agent</div>
+    </div>
+  </div>
+  <div class="card card-warn" style="margin-top:0.5rem">
+    <span class="badge badge-warn">common error</span>
+    <div class="ex-text">Writing one hypothesis with multiple DVs: "AI will improve scores, motivation, and attendance." → Three DVs = three separate hypotheses = three separate analyses.</div>
+  </div>
+</div>
+
+<!-- Moderating -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--mod)">■</span> &nbsp;Moderating variable — changes the strength or direction of the IV→DV relationship <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> A variable that changes <em>how much</em> or <em>in what direction</em> the IV affects the DV. It creates a statistical interaction. Sometimes called an "interaction variable."</p>
+  <p><strong>Diagnostic question:</strong> "Does the effect of X on Y depend on Z?" If yes, Z is a moderator.</p>
+  <p><strong>Visualise it:</strong> Different regression slopes for different groups = moderation.</p>
+  <div class="row3">
+    <div class="card" style="border-color:var(--mod-light);background:var(--mod-bg)">
+      <div class="ex-label" style="color:var(--mod)">AI autonomy study</div>
+      <div class="ex-text" style="color:#9a3412">Learning style (VARK) moderates the effect of AI autonomy level on self-regulation. High-autonomy AI helps visual learners more than read/write learners.</div>
+    </div>
+    <div class="card" style="border-color:var(--mod-light);background:var(--mod-bg)">
+      <div class="ex-label" style="color:var(--mod)">Trust study</div>
+      <div class="ex-text" style="color:#9a3412">Gender moderates the relationship between AI transparency and trust — female students respond more strongly to transparency cues.</div>
+    </div>
+    <div class="card" style="border-color:var(--mod-light);background:var(--mod-bg)">
+      <div class="ex-label" style="color:var(--mod)">EdTech adoption</div>
+      <div class="ex-text" style="color:#9a3412">School type (private/government) moderates the effect of teacher training on AI adoption rate.</div>
+    </div>
+  </div>
+  <div class="card card-note" style="margin-top:0.5rem">
+    <span class="badge badge-note">remember</span>
+    <div class="ex-text">Moderator answers "for whom?" or "under what conditions?" — it is measured, not manipulated. Analysis: interaction term in regression (IV × Moderator) or subgroup ANOVA.</div>
+  </div>
+</div>
+
+<!-- Mediating -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--med)">■</span> &nbsp;Mediating variable — explains the mechanism of the IV→DV relationship <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> A variable that carries or transmits the effect of the IV to the DV. It is the "how" or "why" of the relationship. The IV causes the mediator; the mediator causes the DV.</p>
+  <p><strong>Diagnostic question:</strong> "How does X produce its effect on Y?" — the answer is the mediator.</p>
+  <div class="diagram-wrap" style="margin:0.5rem 0 1rem">
+    <svg viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px">
+      <defs>
+        <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#78716c"/>
+        </marker>
+      </defs>
+      <rect x="4" y="25" width="110" height="34" rx="5" fill="#1d4ed8"/>
+      <text x="59" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">IV</text>
+      <text x="59" y="53" text-anchor="middle" fill="#bfdbfe" font-size="9">AI scaffolding</text>
+
+      <rect x="190" y="4" width="120" height="34" rx="5" fill="#9333ea"/>
+      <text x="250" y="19" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Mediator</text>
+      <text x="250" y="32" text-anchor="middle" fill="#e9d5ff" font-size="9">Metacognitive awareness</text>
+
+      <rect x="386" y="25" width="110" height="34" rx="5" fill="#15803d"/>
+      <text x="441" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">DV</text>
+      <text x="441" y="53" text-anchor="middle" fill="#bbf7d0" font-size="9">SRL score</text>
+
+      <line x1="114" y1="42" x2="188" y2="28" stroke="#78716c" stroke-width="1.5" marker-end="url(#a2)"/>
+      <line x1="310" y1="28" x2="384" y2="40" stroke="#78716c" stroke-width="1.5" marker-end="url(#a2)"/>
+      <line x1="114" y1="48" x2="384" y2="48" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a2)"/>
+      <text x="249" y="72" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">direct path (reduced in full mediation)</text>
+    </svg>
+  </div>
+  <div class="row3">
+    <div class="card" style="border-color:var(--med-light);background:var(--med-bg)">
+      <div class="ex-label" style="color:var(--med)">AI scaffolding</div>
+      <div class="ex-text" style="color:#6b21a8">AI scaffolding (IV) → metacognitive awareness (mediator) → self-regulation (DV). The scaffolding works <em>because</em> it builds metacognition.</div>
+    </div>
+    <div class="card" style="border-color:var(--med-light);background:var(--med-bg)">
+      <div class="ex-label" style="color:var(--med)">EdTech trust</div>
+      <div class="ex-text" style="color:#6b21a8">AI transparency (IV) → perceived usefulness (mediator) → adoption intention (DV). TAM model = a mediation model.</div>
+    </div>
+    <div class="card" style="border-color:var(--med-light);background:var(--med-bg)">
+      <div class="ex-label" style="color:var(--med)">GenAI use</div>
+      <div class="ex-text" style="color:#6b21a8">Peer GenAI norms (IV) → academic self-efficacy (mediator) → GenAI adoption (DV). Social influence works through confidence.</div>
+    </div>
+  </div>
+  <div class="card card-note" style="margin-top:0.5rem">
+    <span class="badge badge-note">mediator vs moderator — the key distinction</span>
+    <div class="ex-text"><strong>Moderator:</strong> changes the SIZE/DIRECTION of the IV→DV relationship. "Does learning style change HOW MUCH AI helps?"<br><strong>Mediator:</strong> explains the MECHANISM. "Does AI help BECAUSE it builds metacognition?"<br>Analysis: Baron &amp; Kenny (1986) steps, or Hayes PROCESS macro for mediation.</div>
+  </div>
+</div>
+
+<!-- Control -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--ctrl)">■</span> &nbsp;Control variable — held constant to remove rival explanations <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> A variable that could influence the DV but is not the focus of your study. You control it to ensure that the IV→DV relationship is not actually caused by the control variable. Failure to control = confound.</p>
+  <p><strong>How to control:</strong> Random assignment, matched groups, statistical covariate, or design restriction (e.g., study only one subject).</p>
+  <div class="row3">
+    <div class="card" style="border-color:var(--ctrl-light);background:var(--ctrl-bg)">
+      <div class="ex-label" style="color:var(--ctrl)">AI product RCT</div>
+      <div class="ex-text" style="color:#0c4a6e">Controlled: school type, teacher experience, prior maths ability (as covariate). Prevents these from explaining score differences instead of the AI treatment.</div>
+    </div>
+    <div class="card" style="border-color:var(--ctrl-light);background:var(--ctrl-bg)">
+      <div class="ex-label" style="color:var(--ctrl)">Survey study</div>
+      <div class="ex-text" style="color:#0c4a6e">Controlled statistically: age, gender, SES entered as covariates in regression before testing IV→DV path.</div>
+    </div>
+    <div class="card" style="border-color:var(--ctrl-light);background:var(--ctrl-bg)">
+      <div class="ex-label" style="color:var(--ctrl)">GenAI study</div>
+      <div class="ex-text" style="color:#0c4a6e">Controlled by design: restrict sample to one discipline (law) so disciplinary norms don't vary across participants.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Confounding -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--conf)">■</span> &nbsp;Confounding variable — uncontrolled third variable that distorts the IV→DV relationship <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> A confound is a variable that is related to BOTH the IV and DV and was NOT controlled. It is a threat to internal validity — it means you cannot tell whether the IV or the confound caused the DV change.</p>
+  <p><strong>Creswell (2014):</strong> "Extraneous variables must be controlled or their influence on the dependent variable acknowledged."</p>
+  <div class="card card-bad" style="margin-top:0.5rem">
+    <span class="badge badge-bad">confound example</span>
+    <div class="ex-text">Study claims AI tutoring improved grades. But the AI group was also from a wealthier school with better teachers. School quality is a confound — it predicts both AI access (IV) and grades (DV). You cannot attribute grade gains to AI.</div>
+  </div>
+  <div class="card card-good" style="margin-top:0.5rem">
+    <span class="badge badge-good">fix</span>
+    <div class="ex-text">Match schools by SES and teacher qualification before assigning to groups. Or include school quality as a covariate in the analysis. Leedy &amp; Ormrod (2019): "Random assignment is the most powerful defence against confounds."</div>
+  </div>
+</div>
+
+<!-- Covariate -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--cov)">■</span> &nbsp;Covariate — a control variable handled statistically <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> A covariate is a control variable that is measured and then statistically removed from the DV before testing the IV effect. Used in ANCOVA (Analysis of Covariance) and regression.</p>
+  <p><strong>Why it matters:</strong> You can't always randomly assign or physically hold variables constant. Measuring and statistically controlling them is the next best option.</p>
+  <div class="row2">
+    <div class="card" style="border-color:var(--cov-light);background:var(--cov-bg)">
+      <div class="ex-label" style="color:var(--cov)">AI product study</div>
+      <div class="ex-text" style="color:#4c1d95">Include pre-test score as a covariate in ANCOVA. This removes baseline ability differences, making the groups statistically equivalent before testing the AI effect.</div>
+    </div>
+    <div class="card" style="border-color:var(--cov-light);background:var(--cov-bg)">
+      <div class="ex-label" style="color:var(--cov)">Trust survey</div>
+      <div class="ex-text" style="color:#4c1d95">Enter age and tech literacy as covariates in hierarchical regression Step 1, then add IV in Step 2. Age/tech effects are "partialled out" before testing the IV's unique contribution.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Extraneous -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:var(--exo)">■</span> &nbsp;Extraneous variable — any uncontrolled variable that could affect the DV <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> The umbrella term for any variable not in your model that could influence the DV. Confounds are a subset — the dangerous ones. Extraneous variables that are uncorrelated with the IV are less threatening (they add noise but not bias).</p>
+  <p><strong>Examples in AI education research:</strong> Hawthorne effect (students perform better because they know they're being observed), teacher enthusiasm, time of day, internet connectivity, family support.</p>
+  <div class="card card-warn">
+    <span class="badge badge-warn">practical rule</span>
+    <div class="ex-text">You cannot control everything. Your job is to (1) identify the most plausible extraneous variables, (2) control the critical ones, and (3) acknowledge the rest in limitations. Creswell (2014): "Good research controls for threats to internal validity — it does not eliminate all extraneous variables."</div>
+  </div>
+</div>
+
+<!-- Intervening -->
+<button class="acc-btn" onclick="acc(this)"><span style="color:#0f766e)">■</span> &nbsp;Intervening variable — a process variable between IV and DV (often theoretical) <span class="arr">+</span></button>
+<div class="acc-body">
+  <p><strong>Definition:</strong> Similar to a mediator but often refers to processes that are difficult to measure directly — they are inferred. Some authors use "intervening" and "mediating" interchangeably; others reserve "intervening" for unmeasurable processes.</p>
+  <p><strong>Example:</strong> AI feedback → [cognitive load reduction — unmeasured, intervening] → improved performance. The mechanism is theorised but not directly measured in the study.</p>
+  <div class="card card-note">
+    <span class="badge badge-note">Leedy &amp; Ormrod note</span>
+    <div class="ex-text">If you cannot measure the intervening variable, it should appear in your theoretical framework as an explanatory mechanism — not in your data collection plan. If you can measure it, it becomes a mediator in your model.</div>
+  </div>
+</div>
+
+<h3>Quick reference: all variable types at a glance</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>Variable</th><th>Role</th><th>Measured or manipulated?</th><th>Analysis</th><th>AI EdTech example</th></tr>
+<tr><td class="map-iv">Independent (IV)</td><td>Cause / predictor / input</td><td>Manipulated (experiment) or measured (survey)</td><td>ANOVA groups, regression predictor</td><td>AI autonomy level (low/med/high)</td></tr>
+<tr><td class="map-dv">Dependent (DV)</td><td>Outcome / criterion</td><td>Always measured</td><td>The "Y" in every analysis</td><td>MSLQ self-regulation score</td></tr>
+<tr><td class="map-mod">Moderator</td><td>Changes IV→DV strength/direction</td><td>Measured</td><td>Interaction term (IV × Mod) in regression / factorial ANOVA</td><td>Learning style (VARK) moderates AI→SRL</td></tr>
+<tr><td class="map-med">Mediator</td><td>Explains mechanism of IV→DV</td><td>Measured</td><td>Mediation analysis (Baron &amp; Kenny; PROCESS)</td><td>Metacognitive awareness mediates AI→SRL</td></tr>
+<tr><td class="map-ctrl">Control</td><td>Held constant by design</td><td>Held constant / restricted</td><td>Matching, random assignment</td><td>School type controlled by design</td></tr>
+<tr><td class="map-cov">Covariate</td><td>Statistically controlled</td><td>Measured then partialled out</td><td>ANCOVA, hierarchical regression Step 1</td><td>Pre-test score as covariate</td></tr>
+<tr><td class="map-conf">Confound</td><td>Uncontrolled rival explanation</td><td>NOT controlled = threat</td><td>Needs to be addressed or acknowledged</td><td>School SES confounding AI → grades</td></tr>
+<tr><td style="color:#0f766e;font-weight:600">Extraneous</td><td>Any uncontrolled variable (umbrella)</td><td>Not controlled</td><td>Acknowledged in limitations</td><td>Hawthorne effect, internet quality</td></tr>
+<tr><td style="color:#0f766e;font-weight:600">Intervening</td><td>Unmeasured process between IV→DV</td><td>Not directly measured</td><td>Appears in theoretical framework</td><td>Cognitive load (theorised, unmeasured)</td></tr>
+<tr><td class="map-lat">Latent</td><td>Underlying unobservable construct</td><td>Inferred from indicators</td><td>CFA, SEM, IRT</td><td>"Trust in AI" measured via 5 indicators</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ─── SECTION 4: LATENT & CONCEPT ─── -->
+<div id="s4" class="section">
+<h2>Latent variables &amp; concept diagrams</h2>
+<p class="lead">A latent variable is a variable that cannot be observed or measured directly — it is inferred from observable indicators. "Self-regulation," "trust," "engagement," "academic identity," and "AI anxiety" are all latent. You never measure them — you measure their manifestations.</p>
+
+<h3>What makes a variable latent?</h3>
+<div class="row2">
+  <div class="card">
+    <h4>Observable (manifest) variable</h4>
+    <p style="font-size:13.5px">You can directly see, count, or record it without inference.</p>
+    <ul style="font-size:13px;color:var(--ink2);padding-left:1.25rem;line-height:1.9">
+      <li>Post-test score (0–100)</li>
+      <li>Session frequency (times/week from log data)</li>
+      <li>Response time (milliseconds)</li>
+      <li>Number of help requests</li>
+    </ul>
+  </div>
+  <div class="card" style="background:var(--lat-bg);border-color:var(--lat-light)">
+    <h4 style="color:var(--lat)">Latent (unobservable) variable</h4>
+    <p style="font-size:13.5px">You cannot directly measure it — you infer it from a set of indicators.</p>
+    <ul style="font-size:13px;color:#9d174d;padding-left:1.25rem;line-height:1.9">
+      <li>Trust in AI agent</li>
+      <li>Intrinsic motivation</li>
+      <li>AI anxiety / technophobia</li>
+      <li>Self-regulated learning</li>
+      <li>Academic integrity identity</li>
+      <li>Perceived usefulness (TAM)</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Latent variable diagram — "Trust in AI Tutor"</h3>
+<div class="diagram-wrap">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:450px;height:280px">
+  <defs>
+    <marker id="a3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#be185d"/>
+    </marker>
+    <marker id="a3b" markerWidth="7" markerHeight="7" refX="2" refY="3" orient="auto">
+      <path d="M7,0 L7,6 L0,3 z" fill="#be185d"/>
+    </marker>
+  </defs>
+  <!-- Latent circle -->
+  <ellipse cx="200" cy="140" rx="90" ry="50" fill="#fdf2f8" stroke="#be185d" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="200" y="133" text-anchor="middle" fill="#be185d" font-size="12" font-weight="700">LATENT</text>
+  <text x="200" y="148" text-anchor="middle" fill="#be185d" font-size="13" font-weight="700">Trust in AI</text>
+  <text x="200" y="163" text-anchor="middle" fill="#db2777" font-size="10" font-style="italic">not directly observed</text>
+
+  <!-- Arrows FROM latent to indicators -->
+  <line x1="290" y1="110" x2="380" y2="55" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="290" y1="125" x2="380" y2="110" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="290" y1="140" x2="380" y2="165" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="290" y1="155" x2="380" y2="218" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+  <line x1="255" y1="185" x2="380" y2="248" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- Indicator boxes -->
+  <rect x="382" y="32" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+  <text x="392" y="49" fill="#1c1917" font-size="11" font-weight="600">Item 1: I feel confident this AI will give</text>
+  <text x="392" y="62" fill="#78716c" font-size="10">accurate guidance (Likert 1–7)</text>
+
+  <rect x="382" y="88" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+  <text x="392" y="105" fill="#1c1917" font-size="11" font-weight="600">Item 2: I believe this AI acts in my</text>
+  <text x="392" y="118" fill="#78716c" font-size="10">learning interest (Likert 1–7)</text>
+
+  <rect x="382" y="143" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+  <text x="392" y="160" fill="#1c1917" font-size="11" font-weight="600">Item 3: I am comfortable following</text>
+  <text x="392" y="173" fill="#78716c" font-size="10">this AI's recommendations (Likert 1–7)</text>
+
+  <rect x="382" y="198" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+  <text x="392" y="215" fill="#1c1917" font-size="11" font-weight="600">Item 4: I think this AI's explanations</text>
+  <text x="392" y="228" fill="#78716c" font-size="10">are transparent (Likert 1–7)</text>
+
+  <rect x="382" y="228" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1" y="230"/>
+  <rect x="382" y="228" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+
+  <!-- 5th indicator -->
+  <rect x="58" y="225" width="220" height="38" rx="5" fill="#fff" stroke="#e0ddd8" stroke-width="1"/>
+  <text x="68" y="242" fill="#1c1917" font-size="11" font-weight="600">Item 5: I would rely on this AI agent</text>
+  <text x="68" y="255" fill="#78716c" font-size="10">again in future (Likert 1–7)</text>
+  <!-- arrow back -->
+  <line x1="168" y1="225" x2="220" y2="188" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3b)" transform="rotate(180,194,206.5)"/>
+  <line x1="220" y1="187" x2="168" y2="226" stroke="#be185d" stroke-width="1.5" marker-end="url(#a3)"/>
+
+  <!-- error terms -->
+  <text x="608" y="48" fill="#94a3b8" font-size="9">ε₁</text>
+  <text x="608" y="103" fill="#94a3b8" font-size="9">ε₂</text>
+  <text x="608" y="158" fill="#94a3b8" font-size="9">ε₃</text>
+  <text x="608" y="213" fill="#94a3b8" font-size="9">ε₄</text>
+  <text x="52" y="244" fill="#94a3b8" font-size="9">ε₅</text>
+
+  <!-- label -->
+  <text x="200" y="20" text-anchor="middle" fill="#78716c" font-size="11" font-style="italic">Reflective measurement model — latent construct causes its indicators</text>
+</svg>
+</div>
+
+<h3>Two types of latent variable models</h3>
+<div class="row2">
+  <div class="card">
+    <h4>Reflective model (most common)</h4>
+    <p style="font-size:13.5px">The latent construct <em>causes</em> the indicators. Removing one indicator does not change the construct. Indicators should be correlated.</p>
+    <p style="font-size:13px;color:var(--ink3)">Example: "Trust in AI" → causes responses to all 5 items. If you remove item 3, trust still exists and items 1,2,4,5 still measure it.</p>
+    <p style="font-size:13px"><strong>Analysis:</strong> CFA (Confirmatory Factor Analysis), SEM</p>
+  </div>
+  <div class="card">
+    <h4>Formative model</h4>
+    <p style="font-size:13.5px">The indicators <em>create</em> the construct. Each indicator is a unique dimension. Removing one changes the construct definition.</p>
+    <p style="font-size:13px;color:var(--ink3)">Example: "AI integration readiness" = hardware + training + policy + culture. Each is unique; removing "policy" changes what readiness means.</p>
+    <p style="font-size:13px"><strong>Analysis:</strong> PLS-SEM, composite reliability</p>
+  </div>
+</div>
+
+<h3>Full concept/path diagram: agentic AI → self-regulation (with all variable types)</h3>
+<div class="diagram-wrap">
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:500px;height:300px">
+  <defs>
+    <marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#44403c"/>
+    </marker>
+    <marker id="a4r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c2410c"/>
+    </marker>
+    <marker id="a4p" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#9333ea"/>
+    </marker>
+  </defs>
+
+  <!-- IV box -->
+  <rect x="10" y="120" width="130" height="60" rx="6" fill="#1d4ed8"/>
+  <text x="75" y="143" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">IV</text>
+  <text x="75" y="157" text-anchor="middle" fill="#bfdbfe" font-size="10">AI autonomy level</text>
+  <text x="75" y="170" text-anchor="middle" fill="#bfdbfe" font-size="9">(low / med / high)</text>
+
+  <!-- Mediator (latent) -->
+  <ellipse cx="330" cy="90" rx="100" ry="38" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="330" y="83" text-anchor="middle" fill="#9333ea" font-size="10" font-weight="700">MEDIATOR (latent)</text>
+  <text x="330" y="96" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="600">Metacognitive awareness</text>
+  <text x="330" y="109" text-anchor="middle" fill="#a78bfa" font-size="9" font-style="italic">measured: MAI scale (52 items)</text>
+
+  <!-- DV box -->
+  <rect x="570" y="120" width="130" height="60" rx="6" fill="#15803d"/>
+  <text x="635" y="143" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">DV</text>
+  <text x="635" y="157" text-anchor="middle" fill="#bbf7d0" font-size="10">SRL score (MSLQ)</text>
+  <text x="635" y="170" text-anchor="middle" fill="#bbf7d0" font-size="9">Pintrich 1991</text>
+
+  <!-- Moderator -->
+  <rect x="265" y="220" width="140" height="52" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="335" y="238" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="700">MODERATOR</text>
+  <text x="335" y="252" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="600">Learning style (VARK)</text>
+  <text x="335" y="264" text-anchor="middle" fill="#c2410c" font-size="9" font-style="italic">modifies IV→DV path</text>
+
+  <!-- Covariate -->
+  <rect x="10" y="240" width="130" height="44" rx="6" fill="#f0f9ff" stroke="#0369a1" stroke-width="1"/>
+  <text x="75" y="257" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">COVARIATE</text>
+  <text x="75" y="270" text-anchor="middle" fill="#0c4a6e" font-size="10">Pre-test maths score</text>
+  <text x="75" y="282" text-anchor="middle" fill="#0369a1" font-size="9">statistically controlled</text>
+
+  <!-- Confound (annotated) -->
+  <rect x="570" y="240" width="130" height="44" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="635" y="257" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">CONFOUND ⚠</text>
+  <text x="635" y="270" text-anchor="middle" fill="#92400e" font-size="10">School quality / SES</text>
+  <text x="635" y="282" text-anchor="middle" fill="#d97706" font-size="9">must be controlled</text>
+
+  <!-- Arrows -->
+  <!-- IV → Mediator -->
+  <line x1="140" y1="135" x2="228" y2="100" stroke="#44403c" stroke-width="1.5" marker-end="url(#a4)"/>
+  <!-- Mediator → DV -->
+  <line x1="430" y1="100" x2="568" y2="138" stroke="#44403c" stroke-width="1.5" marker-end="url(#a4)"/>
+  <!-- IV → DV direct (dashed) -->
+  <line x1="140" y1="150" x2="568" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#a4)"/>
+  <!-- Moderator → path arrow (on the IV→DV line) -->
+  <line x1="335" y1="220" x2="335" y2="160" stroke="#c2410c" stroke-width="1.5" marker-end="url(#a4r)"/>
+  <!-- Covariate → DV -->
+  <line x1="75" y1="240" x2="75" y2="182" stroke="#0369a1" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#a4)"/>
+
+  <!-- Labels -->
+  <text x="174" y="108" fill="#44403c" font-size="9" font-style="italic">a path</text>
+  <text x="490" y="112" fill="#44403c" font-size="9" font-style="italic">b path</text>
+  <text x="330" y="145" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">c' direct path</text>
+  <text x="352" y="196" fill="#c2410c" font-size="9" font-style="italic">interaction</text>
+</svg>
+</div>
+
+<p class="cite">Diagram key: solid lines = hypothesised paths; dashed lines = controlled/direct paths; dashed oval = latent construct; dashed rectangle = confound/threat</p>
+
+<h3>What to do with a latent variable in practice</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>Step</th><th>What you do</th><th>Example (Trust in AI)</th></tr>
+<tr><td>1. Define it conceptually</td><td>Write a clear theoretical definition from literature</td><td>Trust = "the willingness to be vulnerable to AI actions based on positive expectations" (adapted Mayer et al. 1995)</td></tr>
+<tr><td>2. Select or develop indicators</td><td>Use a validated scale or develop items from the definition</td><td>5-item trust scale adapted for AI context (7-point Likert)</td></tr>
+<tr><td>3. Test measurement model</td><td>Run CFA before testing structural paths</td><td>CFA: check loadings ≥ 0.60, AVE ≥ 0.50, Cronbach's α ≥ 0.70</td></tr>
+<tr><td>4. Use the score in your model</td><td>Use the factor score or composite as your variable</td><td>Trust score enters regression as predictor or outcome</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ─── SECTION 5: WORKED EXAMPLES ─── -->
+<div id="s5" class="section">
+<h2>Full worked examples — complete variable maps</h2>
+<p class="lead">Each example maps from problem → RQ → objective → hypothesis/proposition → all variables identified and labelled. Use these as models.</p>
+
+<button class="acc-btn" onclick="acc(this)">Example A: AI adaptive quiz product — quantitative RCT <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="card card-note"><span class="badge badge-note">context</span><div class="ex-text">A start-up has built an AI adaptive quiz engine for CBSE Grade 10 mathematics. They want to know if it outperforms standard revision worksheets.</div></div>
+  <p><strong>Gap:</strong> No RCT evidence exists on AI adaptive quizzing vs standard revision in Indian secondary school mathematics.</p>
+  <p><strong>RQ:</strong> To what extent does AI adaptive quizzing improve Grade 10 mathematics post-test scores compared to standard worksheet revision over 12 weeks?</p>
+  <p><strong>Objective:</strong> To compare post-test mathematics scores (CBSE format, 0–100) between Grade 10 students assigned to AI adaptive quizzing (n=100) vs worksheet revision (n=100) over 12 weeks in 4 Mumbai schools (α=0.05, power=0.80, Cohen's d=0.40).</p>
+  <p><strong>H₀:</strong> There is no significant difference in 12-week post-test mathematics scores between the AI adaptive quizzing group and the worksheet revision group.</p>
+  <p><strong>H₁:</strong> Students in the AI adaptive quizzing group will score significantly higher on 12-week post-test mathematics assessments than students in the worksheet revision group.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>Type</th><th>Measurement</th></tr>
+    <tr><td>Quiz type (AI vs worksheet)</td><td class="map-iv">Independent variable</td><td>Group assignment (nominal, 2 levels)</td></tr>
+    <tr><td>Post-test maths score</td><td class="map-dv">Dependent variable</td><td>CBSE format test, 0–100, Week 12</td></tr>
+    <tr><td>Pre-test maths score</td><td class="map-cov">Covariate</td><td>CBSE format baseline, Week 0 — entered in ANCOVA</td></tr>
+    <tr><td>School type (aided / unaided)</td><td class="map-ctrl">Control (design)</td><td>Restricted to unaided private schools only</td></tr>
+    <tr><td>SES / family income</td><td class="map-conf">Potential confound</td><td>Measured, used as covariate if groups differ at baseline</td></tr>
+    <tr><td>Teacher enthusiasm</td><td style="color:#0f766e;font-weight:600">Extraneous</td><td>Acknowledged in limitations; not measured</td></tr>
+    <tr><td>Learning style (VARK)</td><td class="map-mod">Moderator (exploratory)</td><td>VARK questionnaire — subgroup analysis if power allows</td></tr>
+  </table></div>
+  <p><strong>Analysis:</strong> ANCOVA (post-test as DV, pre-test as covariate, group as IV). If moderator tested: 2-way ANOVA with interaction. Report effect size (Cohen's d) and 95% CI.</p>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">Example B: Teacher trust in agentic AI — qualitative grounded theory <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="card card-note"><span class="badge badge-note">context</span><div class="ex-text">No model exists for how secondary school teachers develop (or fail to develop) trust in autonomous AI agents during the first year of adoption.</div></div>
+  <p><strong>Gap:</strong> Teacher trust in autonomous AI agents is theorised but not empirically modelled in non-Western educational contexts.</p>
+  <p><strong>RQ:</strong> How do secondary school teachers in government-aided schools in Tamil Nadu construct trust in autonomous AI tutoring agents during the first academic year of adoption?</p>
+  <p><strong>Objective:</strong> To develop a grounded theory of teacher trust formation in agentic AI through 30 in-depth interviews and 6 classroom observation sessions conducted over Months 3–11, analysed using Strauss &amp; Corbin's constant comparative method.</p>
+  <p><strong>Proposition:</strong> Teacher trust in agentic AI is a dynamic, negotiated construct shaped by perceived transparency of the AI's reasoning, institutional support for failure, and alignment with the teacher's existing pedagogical identity.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Concept / construct</th><th>Type</th><th>How captured</th></tr>
+    <tr><td>Trust in agentic AI</td><td class="map-lat">Latent / emergent construct</td><td>Emerges from grounded theory coding — not pre-defined</td></tr>
+    <tr><td>AI transparency (perceived)</td><td class="map-lat">Latent — theoretical dimension</td><td>Explored through interview probes; dimensioned in coding</td></tr>
+    <tr><td>Pedagogical identity</td><td class="map-lat">Latent — narrative construct</td><td>Career narrative section of interview; identity theory framework</td></tr>
+    <tr><td>Institutional support</td><td style="color:#0f766e;font-weight:600">Contextual / organisational variable</td><td>Case-level data from principal interviews and policy documents</td></tr>
+    <tr><td>Prior tech experience</td><td style="color:#0f766e;font-weight:600">Background variable</td><td>Brief demographic questionnaire — used in purposive sampling</td></tr>
+  </table></div>
+  <p><strong>Note:</strong> In qualitative design, the concept of IV/DV does not apply. Variables are "constructs," "dimensions," and "categories" that emerge. The proposition guides attention — it is not tested statistically.</p>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">Example C: GenAI use and academic integrity — mixed methods, mediator model <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="card card-note"><span class="badge badge-note">context</span><div class="ex-text">Do students who use GenAI tools more frequently cheat more? Or does academic identity mediate this — students with strong academic identity use GenAI productively rather than dishonestly?</div></div>
+  <p><strong>Gap:</strong> GenAI frequency → integrity breach relationship is assumed but not modelled. The mediating role of academic integrity identity is untested.</p>
+  <p><strong>RQ (quantitative strand):</strong> Does academic integrity identity mediate the relationship between GenAI use frequency and self-reported academic misconduct among undergraduates?</p>
+  <p><strong>Objective:</strong> To test a mediation model in which academic integrity identity (AII scale, Brunell 2014) mediates the relationship between GenAI use frequency (sessions/week, self-report) and academic misconduct (AMIC scale) among 500 undergraduates across 3 disciplines, Semester 1–2, 2025.</p>
+  <p><strong>H₁ (mediation):</strong> Academic integrity identity significantly mediates the relationship between GenAI use frequency and academic misconduct, such that higher GenAI use frequency is associated with lower academic integrity identity, which in turn predicts higher academic misconduct.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>Type</th><th>Measurement</th></tr>
+    <tr><td>GenAI use frequency</td><td class="map-iv">Independent variable</td><td>Sessions/week, self-report 30-day recall; log data validation subsample</td></tr>
+    <tr><td>Academic misconduct</td><td class="map-dv">Dependent variable</td><td>AMIC scale (10 items, Likert 1–5)</td></tr>
+    <tr><td>Academic integrity identity</td><td class="map-med">Mediator (latent)</td><td>AII scale (Brunell 2014, 12 items); CFA to confirm factor structure before mediation</td></tr>
+    <tr><td>Discipline (law/engineering/arts)</td><td class="map-mod">Moderator</td><td>Discipline dummy codes — test if mediation differs by discipline</td></tr>
+    <tr><td>Year of study</td><td class="map-cov">Covariate</td><td>Entered in Step 1 of hierarchical regression</td></tr>
+    <tr><td>Institutional policy clarity</td><td class="map-conf">Potential confound</td><td>Institutional survey — if varies across sites, include as control</td></tr>
+  </table></div>
+  <p><strong>Analysis:</strong> Hayes PROCESS macro Model 4 (simple mediation) or Model 7 (moderated mediation). Bootstrap CI (5000 samples) for indirect effect. CFA first to confirm AII latent structure.</p>
+</div>
+
+<button class="acc-btn" onclick="acc(this)">Example D: Agentic AI scaffolding → self-regulation — explanatory, full SEM model <span class="arr">+</span></button>
+<div class="acc-body">
+  <div class="card card-note"><span class="badge badge-note">context</span><div class="ex-text">Does agentic AI scaffolding level → metacognitive awareness → self-regulation? And does learning style moderate the IV→mediator path?</div></div>
+  <p><strong>RQ:</strong> To what extent does agentic AI scaffolding autonomy level predict self-regulated learning, and does metacognitive awareness mediate this relationship — moderated by learning style?</p>
+  <p><strong>Objective:</strong> To test a moderated mediation model (PROCESS Model 14) in which metacognitive awareness (MAI) mediates the effect of AI scaffolding autonomy level (3 groups) on MSLQ self-regulation scores, moderated by learning style (VARK), among 360 first-year engineering students over 16 weeks.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>Type</th><th>Operationalisation</th></tr>
+    <tr><td>AI scaffolding autonomy level</td><td class="map-iv">Independent variable</td><td>3 conditions: low (fixed hints), medium (adaptive hints), high (no hints). Random assignment.</td></tr>
+    <tr><td>SRL score (MSLQ)</td><td class="map-dv">Dependent variable (latent)</td><td>MSLQ self-regulation subscale (Pintrich 1991). CFA → composite score. Measured Week 16.</td></tr>
+    <tr><td>Metacognitive awareness</td><td class="map-med">Mediator (latent)</td><td>MAI (Schraw &amp; Dennison 1994, 52 items). Measured Week 8. CFA required.</td></tr>
+    <tr><td>Learning style (VARK)</td><td class="map-mod">Moderator</td><td>VARK questionnaire (Fleming 2001). Modifies the IV→mediator path.</td></tr>
+    <tr><td>Pre-test maths score</td><td class="map-cov">Covariate</td><td>Week 0 baseline. Entered to control prior ability.</td></tr>
+    <tr><td>Instructor teaching quality</td><td class="map-conf">Confound / control</td><td>Standardise instructor across groups. If not possible, measure and covary.</td></tr>
+    <tr><td>AI session frequency</td><td style="color:#0f766e;font-weight:600">Usage variable (additional predictor)</td><td>Log data: sessions/week. Entered as secondary IV in sensitivity analysis.</td></tr>
+  </table></div>
+  <p><strong>Analysis:</strong> PROCESS Model 14 (moderated mediation). Alternatively: full SEM with latent variables (AMOS or lavaan in R). Bootstrapped indirect effects. Report: direct effect (c'), indirect effect (a×b), interaction (a×moderator), 95% CI for all.</p>
+</div>
+</div>
+
+<!-- ─── SECTION 6: ERRORS ─── -->
+<div id="s6" class="section">
+<h2>Common errors — with diagnosis and fix</h2>
+
+<h3>Errors in variable identification</h3>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 1: confusing IV and DV</span>
+  <div class="row2" style="margin-top:0.5rem">
+    <div>
+      <div class="ex-label">wrong direction</div>
+      <div class="ex-text">H₁: Self-regulation predicts AI tutor use frequency.</div>
+      <div class="verdict">❌ You've flipped cause and effect. AI use comes first in time; SRL is the outcome. Direction matters — wrong direction = wrong analysis and wrong conclusion.</div>
+    </div>
+    <div>
+      <div class="ex-label">corrected</div>
+      <div class="ex-text">H₁: AI tutor use frequency (IV) significantly predicts self-regulation scores (DV) at 16-week follow-up.</div>
+      <div class="verdict">✅ Time sequence is now explicit and theoretically grounded.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 2: mistaking a moderator for a mediator</span>
+  <div class="ex-text" style="margin-top:0.5rem">Claim: "Learning style mediates the effect of AI on self-regulation."<br>❌ Wrong. Learning style is a pre-existing trait — it does not carry the effect of AI. It changes the SIZE of the AI effect for different student groups. That is moderation, not mediation.<br>✅ Fix: "Learning style moderates the relationship between AI scaffolding and self-regulation." Test with interaction term, not mediation model.</div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 3: treating a latent variable as directly measurable</span>
+  <div class="ex-text" style="margin-top:0.5rem">Statement: "We measured trust in AI using Question 7 from our survey ('I trust this AI: Yes/No')."<br>❌ A single binary item cannot capture a latent construct. Trust is multidimensional — it requires a validated multi-item scale, CFA to confirm structure, and reliability testing (α ≥ 0.70).<br>✅ Use a validated 5+ item scale (e.g., McKnight Trust Scale adapted for AI context). Report Cronbach's α, AVE, composite reliability.</div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 4: ignoring confounds in causal claims</span>
+  <div class="ex-text" style="margin-top:0.5rem">"Our study proves that AI tutoring caused a 15% grade improvement."<br>❌ Without random assignment and controls, you cannot rule out confounds (school quality, teacher experience, SES). Without ruling them out, you cannot claim causation.<br>✅ Say: "Students in the AI group scored significantly higher (d=0.42). School quality and prior ability were controlled. Causal inference is supported to the extent that random assignment eliminated systematic group differences."</div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 5: measuring the DV before the IV has had time to act</span>
+  <div class="ex-text" style="margin-top:0.5rem">"We measured self-regulation in Week 2 of a 16-week AI intervention."<br>❌ Week 2 is too early. The IV (AI scaffolding) has not had sufficient exposure to produce the DV change. Result will be null — not because AI doesn't work but because you measured too soon.<br>✅ Base measurement timing on intervention literature. For SRL, 8–12 weeks is typically needed for a reliable effect.</div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge badge-bad">error 6: using "the survey" as an instrument without validation</span>
+  <div class="ex-text" style="margin-top:0.5rem">"Engagement was measured using a questionnaire we designed."<br>❌ Self-designed, unvalidated questionnaires have unknown reliability and validity. Results cannot be trusted or compared across studies.<br>✅ Use validated instruments: AES (Appleton 2006) for engagement, MSLQ (Pintrich 1991) for SRL, TAM (Davis 1989) for technology acceptance. If you must adapt, report CFA fit indices and α.</div>
+</div>
+
+<h3>Errors in SMART objectives</h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>SMART element broken</th><th>Faulty objective</th><th>What's wrong</th><th>Fix</th></tr>
+  <tr><td><strong>S (Specific)</strong></td><td>To study AI in Indian schools.</td><td>No population, grade, subject, or AI type specified.</td><td>To examine AI adaptive quiz use among Grade 8 science students in 5 Pune CBSE schools.</td></tr>
+  <tr><td><strong>M (Measurable)</strong></td><td>To improve student wellbeing through AI.</td><td>"Wellbeing" undefined. No instrument named.</td><td>To measure changes in the WHO-5 Wellbeing Index score after a 10-week AI tutoring intervention.</td></tr>
+  <tr><td><strong>A (Achievable)</strong></td><td>To conduct a 5-year longitudinal study tracking all students in the Indian higher education system.</td><td>Scope is absurd for one study. No researcher or budget could achieve this.</td><td>To track 200 first-year engineering students at one university across 2 semesters.</td></tr>
+  <tr><td><strong>R (Relevant)</strong></td><td>Gap: teacher trust in AI. Objective: To measure student grades.</td><td>Objective does not address the stated gap — it's about a different population and variable.</td><td>Objective must address teacher trust, not student grades. Align to gap.</td></tr>
+  <tr><td><strong>T (Time-bound)</strong></td><td>To examine how AI affects motivation over time.</td><td>"Over time" is not a timeframe. When will you measure? How many times?</td><td>To measure intrinsic motivation (IMI) at Week 0, Week 8, and Week 16 of the AI intervention.</td></tr>
+</table>
+</div>
+
+<div class="card card-note" style="margin-top:1.5rem">
+  <span class="badge badge-note">final principle</span>
+  <div class="ex-text"><strong>Creswell (2014):</strong> "Variables in quantitative research are the concepts researchers measure and analyse. They must be defined at two levels — conceptually (what it means) and operationally (how it will be measured)." Always provide both definitions. Always validate your measurement. Always protect your causal claims with design rigour.</div>
+</div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function acc(btn){
+  const body=btn.nextElementSibling;
+  const open=body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(el=>{
+    el.classList.remove('open');
+    el.previousElementSibling.classList.remove('open');
+    el.previousElementSibling.querySelector('.arr').textContent='+';
+  });
+  if(!open){
+    body.classList.add('open');
+    btn.classList.add('open');
+    btn.querySelector('.arr').textContent='×';
+  }
+}
+</script>
+</body>
+</html>
